@@ -1,4 +1,14 @@
-[
+{
+  "meta": {
+    "build": "TEST BUILD",
+    "salaryCap": 18400000,
+    "magicNumber": 10625,
+    "source": "AFL Fantasy 2027: Every player, every position",
+    "note": "Partial sample only. This is a functional prototype, not the complete player pool or final verified pricing."
+  },
+  "players": [
+
+
 {"name":"Lachie Ash","team":"GWS","position":["DEF"],"average":103.0,"games":23,"price":1094000},
 {"name":"Bradley Hill","team":"St Kilda","position":["DEF"],"average":100.5,"games":23,"price":1068000},
 {"name":"John Noble","team":"Gold Coast","position":["DEF"],"average":100.3,"games":23,"price":1066000},
