@@ -1,30 +1,21 @@
-# AFL Fantasy 2027 Team Builder — TEST BUILD
+# AFL Fantasy 2027 Team Builder
 
-This is an intentionally early test package, created at your request to test the download and app workflow.
+A lightweight, static web app for building and exporting a 30-player 2027 AFL Fantasy squad, ready for GitHub Pages.
 
-## Included
-- `index.html`, `style.css`, `app.js`: phone-friendly team builder
-- `players.json`: sample of the 2027 AFL player list (not the complete list)
-- `pricing_workings.xlsx`: visible calculation notes and sample player pricing
+## Included Files
+- `index.html`, `style.css`, `app.js`: Responsive team builder UI and squad logic
+- `players.json`: Full 785-player 2027 AFL Fantasy dataset (all 18 clubs + dual-position eligibility)
 
-## Squad setup
-- Salary cap: $18,400,000
-- Magic number: 10,625
-- Positions represented as roster slots: DEF 8, MID 10, RUCK 3, FWD 8, utility 1
-- Player can be selected once only; dual-position eligibility is supported.
-- Search, position filter, sort, affordable-only filter, live spend and export are included.
+## Squad & Pricing Rules
+- **Salary cap:** $18,400,000
+- **Magic number:** 10,625
+- **Roster structure (30 players):** 8 DEF, 10 MID, 3 RUCK, 8 FWD, 1 UTILITY
+- **10+ games in 2026:** Priced at `round((avg2026 × 10,625) / 1,000) × 1,000`.
+- **1–9 games in 2026:** 3% discount per game under 10 applied to the higher of 2025 or 2026 average (flagged `TBC` in `players.json` where 2025 average isn't yet merged, except confirmed official reveals like Connor Rozee at $841,000).
+- **0 games in 2026:** 30% discount on 2025 average (e.g., Tom Green & Nic Martin at $725,000), 35% discount if 2 full years out, or draft/rookie pricing ($350,000 Pick #1 down by $4,000 per pick to the $230,000 basement price).
 
-## Important limitations
-- This is **not the finished player database**. It contains a selected sample of names from the AFL 2027 list so you can test the interface.
-- The historical 2024/2025 files have not yet been fully matched to every AFL 2027 player in this test build.
-- Where the 2026 average/games are sufficient under the 10+ game rule, price is calculated as `round((average × 10,625) / 1,000) × 1,000`.
-- Douglas Cochrane and Ethan Drever are included at the first two draft-pick prices ($350,000 and $346,000) for testing.
-- Other players without a sufficiently verified price are marked TBC and are excluded from affordable-only results.
-- Confirm final squad-slot interpretation and any future changes before treating this as a production app.
-
-## Run locally / GitHub Pages
-Upload the files to the root of a GitHub repository and enable GitHub Pages. The app fetches `players.json`, so run it through GitHub Pages or a local web server (opening `index.html` directly as a file may block fetch requests).
-
-## Source
-AFL, “Fantasy 2027: Every player, every position”:
-https://www.afl.com.au/news/1645224/fantasy-2027-every-player-every-position/
+## Deploy to GitHub Pages
+1. Create a new repository on GitHub (or open your existing one).
+2. Upload `index.html`, `style.css`, `app.js`, `players.json`, and `README.md` to the root of the repository.
+3. Go to **Settings → Pages**, select **Deploy from a branch** (`main` / `root`), and click **Save**.
+4. Open your live `github.io` URL (note: `fetch('players.json')` requires HTTP/HTTPS via GitHub Pages or a local server rather than double-clicking `index.html`).

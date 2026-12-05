@@ -1,11 +1,11 @@
-
 const CAP=18400000, POS={DEF:8,MID:10,RUCK:3,FWD:8,UTIL:1};
 let players=[], squad={DEF:Array(8).fill(null),MID:Array(10).fill(null),RUCK:Array(3).fill(null),FWD:Array(8).fill(null),UTIL:[null]};
 let activeSlot=null;
 const money=n=>n==null?'TBC':n.toLocaleString('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0});
+const pid=p=>p.name+'|'+p.team;
 async function init(){const d=await fetch('players.json').then(r=>r.json());players=d.players;render();document.getElementById('search').oninput=renderPool;document.getElementById('position').onchange=renderPool;document.getElementById('sort').onchange=renderPool;document.getElementById('affordable').onchange=renderPool;document.getElementById('clear').onclick=()=>{Object.keys(squad).forEach(k=>squad[k].fill(null));render()};document.getElementById('export').onclick=exportTeam;document.getElementById('close').onclick=()=>document.getElementById('picker').close();document.getElementById('picksearch').oninput=renderPicker}
 function allSelected(){return Object.values(squad).flat().filter(Boolean)}
-function used(p){return allSelected().some(x=>x.name===p.name)}
+function used(p){return allSelected().some(x=>pid(x)===pid(p))}
 function spent(){return allSelected().reduce((s,p)=>s+(p.price||0),0)}
 function render(){renderSlots();renderPool();let selected=allSelected(),cost=spent(),remaining=CAP-cost;
 document.getElementById('spent').textContent=money(cost);document.getElementById('remaining').textContent=money(remaining);
@@ -18,7 +18,7 @@ squad[group].forEach((p,i)=>{let el=document.createElement('div');el.className='
 if(!p)el.onclick=()=>openPicker(group,i);wrap.appendChild(el)});root.appendChild(wrap)}
 root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=e=>{e.stopPropagation();let [g,i]=b.dataset.remove.split(':');squad[g][+i]=null;render()})}
 function eligible(p,g){return g==='UTIL'||p.positions.includes(g)}
-function playerCard(p,addFn){let el=document.createElement('div');el.className='playercard';el.innerHTML=`<div class="pinfo"><b>${p.name}</b><small>${p.team} · ${p.positions.join('/')} · ${p.avg2026??'No 2026 avg'} avg</small></div><div class="price">${money(p.price)}<small>${p.status}</small></div><button>Add</button>`;el.querySelector('button').onclick=()=>addFn(p);return el}
+function playerCard(p,addFn){let el=document.createElement('div');el.className='playercard';el.title=p.priceBasis||'';el.innerHTML=`<div class="pinfo"><b>${p.name}</b><small>${p.team} · ${p.positions.join('/')} · ${p.avg2026!=null?p.avg2026+' avg ('+p.games2026+'g)':'No 2026 games'}</small></div><div class="price">${money(p.price)}<small>${p.status}</small></div><button>Add</button>`;el.querySelector('button').onclick=()=>addFn(p);return el}
 function renderPool(){let root=document.getElementById('pool');if(!root)return;root.innerHTML='';let q=document.getElementById('search').value.toLowerCase(),pos=document.getElementById('position').value,sort=document.getElementById('sort').value;
 let list=players.filter(p=>!used(p)&&(!q||(p.name+' '+p.team).toLowerCase().includes(q))&&(pos==='ALL'||p.positions.includes(pos))&&(!document.getElementById('affordable').checked||(p.price!=null&&p.price<=CAP-spent())));
 list.sort((a,b)=>sort==='avgDesc'?(b.avg2026||0)-(a.avg2026||0):sort==='avgAsc'?(a.avg2026||0)-(b.avg2026||0):sort==='priceAsc'?(a.price??1e12)-(b.price??1e12):sort==='priceDesc'?(b.price??-1)-(a.price??-1):a.name.localeCompare(b.name));

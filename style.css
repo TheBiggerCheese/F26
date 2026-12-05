@@ -1,4 +1,3 @@
-
 :root{--bg:#07111f;--panel:#101d30;--panel2:#172740;--line:#263b57;--gold:#e9bd5b;--text:#f4f7fb;--muted:#9aabc0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Arial}
 header{padding:20px max(16px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;background:#0c192b;border-bottom:1px solid var(--line)}
