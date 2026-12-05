@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFL Fantasy 2027 Team Builder — Test</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><small>2027 AFL FANTASY</small><h1>TEAM BUILDER</h1></div><div class="cap"><span>REMAINING</span><strong id="remaining">$18,400,000</strong></div></header>
+<div class="notice">TEST BUILD · Partial player pool · Some prices intentionally flagged for review</div>
+<main><section class="summary">
+<div><span>Squad cost</span><b id="spent">$0</b></div><div><span>Players selected</span><b id="count">0 / 30</b></div><div><span>Projected average</span><b id="projected">—</b></div>
+</section><section class="toolbar"><input id="search" placeholder="Search players or clubs"><select id="position"><option value="ALL">All positions</option><option>DEF</option><option>MID</option><option>RUCK</option><option>FWD</option></select>
+<select id="sort"><option value="name">Name A–Z</option><option value="avgDesc">Average high–low</option><option value="avgAsc">Average low–high</option><option value="priceAsc">Price low–high</option><option value="priceDesc">Price high–low</option></select>
+<label class="check"><input type="checkbox" id="affordable"> Affordable only</label></section>
+<section class="layout"><div><h2>Your squad <span id="warning"></span></h2><div id="slots"></div><div class="actions"><button id="clear">Clear team</button><button id="export">Export team</button></div></div>
+<div><h2>Available players</h2><div id="pool" class="pool"></div></div></section></main>
+<dialog id="picker"><div class="dialoghead"><h3 id="picktitle">Choose player</h3><button id="close">✕</button></div><input id="picksearch" placeholder="Search available players"><div id="picklist" class="pool"></div></dialog>
+<script src="app.js"></script></body></html>
