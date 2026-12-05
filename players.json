@@ -1,618 +1,101 @@
-{
-  "meta": {
-    "build": "TEST BUILD",
-    "salaryCap": 18400000,
-    "magicNumber": 10625,
-    "source": "AFL Fantasy 2027: Every player, every position",
-    "note": "Partial sample only. This is a functional prototype, not the complete player pool or final verified pricing."
-  },
-  "players": [
-    {
-      "name": "Lachie Ash",
-      "team": "GWS",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 103.0,
-      "games2026": 23,
-      "price": 1094000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Bradley Hill",
-      "team": "St Kilda",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 100.5,
-      "games2026": 23,
-      "price": 1068000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "John Noble",
-      "team": "Gold Coast",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 100.3,
-      "games2026": 23,
-      "price": 1066000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Lachie Whitfield",
-      "team": "Carlton",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 99.8,
-      "games2026": 21,
-      "price": 1060000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Josh Daicos",
-      "team": "Collingwood",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 99.5,
-      "games2026": 23,
-      "price": 1057000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jack Sinclair",
-      "team": "St Kilda",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 99.1,
-      "games2026": 15,
-      "price": 1053000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Dayne Zorko",
-      "team": "Brisbane",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 97.4,
-      "games2026": 13,
-      "price": 1035000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Archie Roberts",
-      "team": "Essendon",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 94.7,
-      "games2026": 21,
-      "price": 1006000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Bailey Dale",
-      "team": "Western Bulldogs",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 94.4,
-      "games2026": 18,
-      "price": 1003000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Wayne Milera",
-      "team": "Adelaide",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 93.7,
-      "games2026": 18,
-      "price": 996000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Sam Flanders",
-      "team": "St Kilda",
-      "positions": [
-        "DEF",
-        "MID"
-      ],
-      "avg2026": 91.9,
-      "games2026": 12,
-      "price": 976000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jarman Impey",
-      "team": "Hawthorn",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 90.2,
-      "games2026": 21,
-      "price": 958000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Tom McCarthy",
-      "team": "West Coast",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": 87.9,
-      "games2026": 22,
-      "price": 934000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Colby McKercher",
-      "team": "North Melbourne",
-      "positions": [
-        "DEF",
-        "FWD"
-      ],
-      "avg2026": 75.6,
-      "games2026": 23,
-      "price": 803000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Bailey Smith",
-      "team": "Geelong",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 118.2,
-      "games2026": 22,
-      "price": 1256000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Nick Daicos",
-      "team": "Collingwood",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 116.7,
-      "games2026": 22,
-      "price": 1240000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Harry Sheezel",
-      "team": "North Melbourne",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 116.2,
-      "games2026": 22,
-      "price": 1235000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jordan Dawson",
-      "team": "Adelaide",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 112.9,
-      "games2026": 20,
-      "price": 1200000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Errol Gulden",
-      "team": "Sydney",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 112.5,
-      "games2026": 11,
-      "price": 1195000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Will Ashcroft",
-      "team": "Brisbane",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 107.1,
-      "games2026": 23,
-      "price": 1138000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Isaac Heeney",
-      "team": "Sydney",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 106.4,
-      "games2026": 20,
-      "price": 1130000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Nasiah Wanganeen-Milera",
-      "team": "St Kilda",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 105.4,
-      "games2026": 17,
-      "price": 1120000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Zak Butters",
-      "team": "Western Bulldogs",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 104.5,
-      "games2026": 17,
-      "price": 1110000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Zach Merrett",
-      "team": "Hawthorn",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 104.1,
-      "games2026": 23,
-      "price": 1106000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Marcus Bontempelli",
-      "team": "Western Bulldogs",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 102.5,
-      "games2026": 22,
-      "price": 1089000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Max Holmes",
-      "team": "Geelong",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": 102.4,
-      "games2026": 18,
-      "price": 1088000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Max Gawn",
-      "team": "Melbourne",
-      "positions": [
-        "RUCK"
-      ],
-      "avg2026": 110.0,
-      "games2026": 23,
-      "price": 1169000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Luke Jackson",
-      "team": "Fremantle",
-      "positions": [
-        "RUCK"
-      ],
-      "avg2026": 102.8,
-      "games2026": 23,
-      "price": 1092000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Brodie Grundy",
-      "team": "Sydney",
-      "positions": [
-        "RUCK"
-      ],
-      "avg2026": 101.3,
-      "games2026": 21,
-      "price": 1076000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Tristan Xerri",
-      "team": "North Melbourne",
-      "positions": [
-        "RUCK"
-      ],
-      "avg2026": 96.5,
-      "games2026": 19,
-      "price": 1025000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Darcy Cameron",
-      "team": "Collingwood",
-      "positions": [
-        "RUCK"
-      ],
-      "avg2026": 91.8,
-      "games2026": 22,
-      "price": 975000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Tim English",
-      "team": "Western Bulldogs",
-      "positions": [
-        "RUCK"
-      ],
-      "avg2026": 85.3,
-      "games2026": 15,
-      "price": 906000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Max Hall",
-      "team": "St Kilda",
-      "positions": [
-        "MID",
-        "FWD"
-      ],
-      "avg2026": 93.9,
-      "games2026": 23,
-      "price": 998000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Zac Bailey",
-      "team": "Brisbane",
-      "positions": [
-        "MID",
-        "FWD"
-      ],
-      "avg2026": 92.2,
-      "games2026": 22,
-      "price": 980000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Touk Miller",
-      "team": "Gold Coast",
-      "positions": [
-        "MID",
-        "FWD"
-      ],
-      "avg2026": 90.0,
-      "games2026": 23,
-      "price": 956000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Connor Macdonald",
-      "team": "Hawthorn",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 85.3,
-      "games2026": 23,
-      "price": 906000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jordan De Goey",
-      "team": "Collingwood",
-      "positions": [
-        "MID",
-        "FWD"
-      ],
-      "avg2026": 85.0,
-      "games2026": 21,
-      "price": 903000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Joe Richards",
-      "team": "Port Adelaide",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 81.7,
-      "games2026": 20,
-      "price": 868000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Christian Petracca",
-      "team": "Gold Coast",
-      "positions": [
-        "MID",
-        "FWD"
-      ],
-      "avg2026": 81.2,
-      "games2026": 20,
-      "price": 863000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jack Ginnivan",
-      "team": "Hawthorn",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 80.6,
-      "games2026": 22,
-      "price": 856000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Murphy Reid",
-      "team": "Fremantle",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 79.8,
-      "games2026": 21,
-      "price": 848000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Josh Treacy",
-      "team": "Fremantle",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 78.8,
-      "games2026": 23,
-      "price": 837000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jeremy Cameron",
-      "team": "Geelong",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 78.5,
-      "games2026": 17,
-      "price": 834000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Dylan Moore",
-      "team": "Hawthorn",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 75.7,
-      "games2026": 22,
-      "price": 804000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Jake Waterman",
-      "team": "West Coast",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 71.8,
-      "games2026": 23,
-      "price": 763000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Riley Thilthorpe",
-      "team": "Adelaide",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 71.2,
-      "games2026": 20,
-      "price": 756000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Paul Curtis",
-      "team": "North Melbourne",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 68.7,
-      "games2026": 20,
-      "price": 730000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Darcy Fogarty",
-      "team": "Adelaide",
-      "positions": [
-        "FWD"
-      ],
-      "avg2026": 67.0,
-      "games2026": 14,
-      "price": 712000,
-      "priceBasis": "2026 average \u00d7 10,625",
-      "status": "Calculated"
-    },
-    {
-      "name": "Douglas Cochrane",
-      "team": "Port Adelaide",
-      "positions": [
-        "DEF"
-      ],
-      "avg2026": null,
-      "games2026": 0,
-      "price": 350000,
-      "priceBasis": "2026 National Draft pick pricing",
-      "status": "Draft pick price"
-    },
-    {
-      "name": "Ethan Drever",
-      "team": "Essendon",
-      "positions": [
-        "MID"
-      ],
-      "avg2026": null,
-      "games2026": 0,
-      "price": 346000,
-      "priceBasis": "2026 National Draft pick pricing",
-      "status": "Draft pick price"
-    }
-  ]
-}
+[
+{"name":"Lachie Ash","team":"GWS","position":["DEF"],"average":103.0,"games":23,"price":1094000},
+{"name":"Bradley Hill","team":"St Kilda","position":["DEF"],"average":100.5,"games":23,"price":1068000},
+{"name":"John Noble","team":"Gold Coast","position":["DEF"],"average":100.3,"games":23,"price":1066000},
+{"name":"Lachie Whitfield","team":"Carlton","position":["DEF"],"average":99.8,"games":21,"price":1060000},
+{"name":"Josh Daicos","team":"Collingwood","position":["DEF"],"average":99.5,"games":23,"price":1057000},
+{"name":"Jack Sinclair","team":"St Kilda","position":["DEF"],"average":99.1,"games":15,"price":1053000},
+{"name":"Dayne Zorko","team":"Brisbane","position":["DEF"],"average":97.4,"games":13,"price":1035000},
+{"name":"Archie Roberts","team":"Essendon","position":["DEF"],"average":94.7,"games":21,"price":1006000},
+{"name":"Bailey Dale","team":"Western Bulldogs","position":["DEF"],"average":94.4,"games":18,"price":1003000},
+{"name":"Wayne Milera","team":"Adelaide","position":["DEF"],"average":93.7,"games":18,"price":996000},
+{"name":"Callum Wilkie","team":"St Kilda","position":["DEF"],"average":93.6,"games":23,"price":995000},
+{"name":"Luke Parker","team":"North Melbourne","position":["DEF"],"average":93.3,"games":23,"price":991000},
+{"name":"Sam Flanders","team":"St Kilda","position":["DEF","MID"],"average":91.9,"games":12,"price":976000},
+{"name":"Jarman Impey","team":"Hawthorn","position":["DEF"],"average":90.2,"games":21,"price":958000},
+{"name":"Jake Bowey","team":"Melbourne","position":["DEF"],"average":89.8,"games":15,"price":954000},
+{"name":"Caleb Daniel","team":"North Melbourne","position":["DEF"],"average":88.9,"games":23,"price":945000},
+{"name":"Rory Laird","team":"Adelaide","position":["DEF"],"average":88.4,"games":18,"price":939000},
+{"name":"Tom McCarthy","team":"West Coast","position":["DEF"],"average":87.9,"games":22,"price":934000},
+{"name":"Jayden Short","team":"Richmond","position":["DEF"],"average":87.8,"games":21,"price":933000},
+{"name":"Nic Newman","team":"Carlton","position":["DEF"],"average":87.7,"games":16,"price":932000},
+{"name":"Callum Mills","team":"Sydney","position":["DEF"],"average":86.8,"games":22,"price":922000},
+{"name":"Dan Houston","team":"Collingwood","position":["DEF"],"average":86.7,"games":23,"price":921000},
+{"name":"Bodhi Uwland","team":"Gold Coast","position":["DEF"],"average":86.6,"games":23,"price":920000},
+{"name":"Nick Blakey","team":"North Melbourne","position":["DEF"],"average":86.0,"games":22,"price":914000},
+{"name":"Darcy Wilmot","team":"Brisbane","position":["DEF"],"average":84.3,"games":23,"price":896000},
+{"name":"Marcus Windhager","team":"St Kilda","position":["DEF","MID"],"average":83.5,"games":23,"price":887000},
+{"name":"James Sicily","team":"Hawthorn","position":["DEF"],"average":83.0,"games":22,"price":882000},
+{"name":"Lawson Humphries","team":"Geelong","position":["DEF"],"average":82.6,"games":22,"price":878000},
+{"name":"Tanner Bruhn","team":"Geelong","position":["DEF"],"average":82.5,"games":21,"price":877000},
+{"name":"Oliver Florent","team":"Carlton","position":["DEF"],"average":82.4,"games":23,"price":876000},
+{"name":"Kane Farrell","team":"Port Adelaide","position":["DEF"],"average":81.9,"games":13,"price":870000},
+{"name":"Adam Cerra","team":"Carlton","position":["DEF","MID"],"average":80.8,"games":20,"price":859000},
+{"name":"Jordan Clark","team":"Fremantle","position":["DEF"],"average":80.6,"games":23,"price":856000},
+{"name":"Karl Amon","team":"Hawthorn","position":["DEF"],"average":80.3,"games":18,"price":853000},
+{"name":"Luke Ryan","team":"Fremantle","position":["DEF"],"average":79.5,"games":22,"price":845000},
+{"name":"Connor Idun","team":"GWS","position":["DEF"],"average":78.7,"games":23,"price":836000},
+{"name":"Brayden Maynard","team":"Collingwood","position":["DEF"],"average":78.6,"games":17,"price":835000},
+{"name":"Josh Battle","team":"Hawthorn","position":["DEF"],"average":78.6,"games":21,"price":835000},
+{"name":"Tom Stewart","team":"Geelong","position":["DEF"],"average":78.3,"games":21,"price":832000},
+{"name":"Josh Worrell","team":"Adelaide","position":["DEF"],"average":78.2,"games":22,"price":831000},
+{"name":"Bailey Williams","team":"Western Bulldogs","position":["DEF","MID"],"average":77.4,"games":17,"price":822000},
+{"name":"Darcy Byrne-Jones","team":"Port Adelaide","position":["DEF"],"average":77.4,"games":22,"price":822000},
+{"name":"Trent Rivers","team":"West Coast","position":["DEF"],"average":77.4,"games":16,"price":822000},
+{"name":"Blake Hardwick","team":"Hawthorn","position":["DEF"],"average":76.5,"games":23,"price":813000},
+{"name":"Marcus Herbert","team":"West Coast","position":["DEF"],"average":76.2,"games":10,"price":810000},
+{"name":"Karl Worner","team":"Fremantle","position":["DEF"],"average":76.0,"games":23,"price":808000},
+{"name":"Riley Bice","team":"Sydney","position":["DEF"],"average":75.8,"games":20,"price":805000},
+{"name":"Nick Haynes","team":"Carlton","position":["DEF"],"average":75.7,"games":18,"price":804000},
+{"name":"Colby McKercher","team":"North Melbourne","position":["DEF","FWD"],"average":75.6,"games":23,"price":803000},
+{"name":"Liam Duggan","team":"West Coast","position":["DEF"],"average":75.2,"games":22,"price":799000},
+{"name":"Billy Wilson","team":"Carlton","position":["DEF"],"average":75.1,"games":15,"price":798000},
+{"name":"Wil Powell","team":"Gold Coast","position":["DEF"],"average":74.5,"games":20,"price":792000},
+{"name":"Hugo Hall-Kahan","team":"Adelaide","position":["DEF"],"average":73.1,"games":11,"price":777000},
+{"name":"Jaspa Fletcher","team":"Brisbane","position":["DEF"],"average":72.8,"games":23,"price":774000},
+{"name":"Joe Fonti","team":"GWS","position":["DEF"],"average":72.6,"games":22,"price":771000},
+{"name":"Miles Bergman","team":"Port Adelaide","position":["DEF"],"average":72.6,"games":16,"price":771000},
+{"name":"Mac Andrew","team":"Gold Coast","position":["DEF"],"average":72.2,"games":23,"price":767000},
+{"name":"Jacob Farrow","team":"Essendon","position":["DEF"],"average":71.9,"games":21,"price":764000},
+{"name":"Noah Mraz","team":"Hawthorn","position":["DEF"],"average":71.5,"games":4,"price":623000},
+{"name":"Logan Evans","team":"Port Adelaide","position":["DEF"],"average":71.4,"games":19,"price":759000},
+{"name":"Isaac Quaynor","team":"Collingwood","position":["DEF"],"average":71.3,"games":20,"price":758000},
+{"name":"Oscar Ryan","team":"Adelaide","position":["DEF"],"average":71.0,"games":2,"price":573000},
+{"name":"Mason Redman","team":"Essendon","position":["DEF"],"average":70.9,"games":16,"price":753000},
+{"name":"Daniel Rioli","team":"Gold Coast","position":["DEF"],"average":70.7,"games":20,"price":751000},
+{"name":"Joel Jeffrey","team":"Gold Coast","position":["DEF"],"average":70.7,"games":22,"price":751000},
+{"name":"Andrew McGrath","team":"Essendon","position":["DEF"],"average":70.5,"games":20,"price":749000},
+{"name":"Tom McCartin","team":"Sydney","position":["DEF"],"average":70.2,"games":20,"price":746000},
+{"name":"Jeremy Howe","team":"Collingwood","position":["DEF"],"average":69.6,"games":17,"price":740000},
+{"name":"Connor Budarick","team":"Western Bulldogs","position":["DEF"],"average":69.1,"games":14,"price":734000},
+{"name":"Aliir Aliir","team":"Port Adelaide","position":["DEF"],"average":68.6,"games":22,"price":729000},
+{"name":"Jaxon Prior","team":"Essendon","position":["DEF"],"average":68.1,"games":22,"price":724000},
+{"name":"Ryan Lester","team":"Brisbane","position":["DEF"],"average":67.2,"games":19,"price":714000},
+{"name":"Harry Perryman","team":"Collingwood","position":["DEF"],"average":66.8,"games":16,"price":710000},
+{"name":"Zach Guthrie","team":"Geelong","position":["DEF"],"average":66.3,"games":23,"price":704000},
+{"name":"Jhye Clark","team":"Geelong","position":["DEF"],"average":66.0,"games":9,"price":680000},
+{"name":"Keidean Coleman","team":"Essendon","position":["DEF"],"average":66.0,"games":13,"price":701000},
+{"name":"Josh Lindsay","team":"West Coast","position":["DEF"],"average":65.9,"games":15,"price":700000},
+{"name":"Cameron Zurhaar","team":"North Melbourne","position":["DEF","FWD"],"average":65.8,"games":23,"price":699000},
+{"name":"Connor O'Sullivan","team":"Geelong","position":["DEF"],"average":65.8,"games":23,"price":699000},
+{"name":"Corey Wagner","team":"Fremantle","position":["DEF","MID"],"average":65.8,"games":13,"price":699000},
+{"name":"Sam Swadling","team":"Collingwood","position":["DEF","MID"],"average":65.6,"games":8,"price":655000},
+{"name":"Josh Weddle","team":"Hawthorn","position":["DEF"],"average":65.5,"games":20,"price":696000},
+{"name":"Koltyn Tholstrup","team":"Melbourne","position":["DEF"],"average":65.2,"games":23,"price":693000},
+{"name":"Luke McDonald","team":"North Melbourne","position":["DEF"],"average":64.7,"games":18,"price":687000},
+{"name":"Harris Andrews","team":"Brisbane","position":["DEF"],"average":64.6,"games":20,"price":686000},
+{"name":"Sam Clohesy","team":"Gold Coast","position":["DEF","MID"],"average":64.6,"games":12,"price":686000},
+{"name":"Harry Himmelberg","team":"GWS","position":["DEF"],"average":64.1,"games":23,"price":681000},
+{"name":"Lachlan Cowan","team":"Carlton","position":["DEF"],"average":64.0,"games":22,"price":680000},
+{"name":"Rory Lobb","team":"Western Bulldogs","position":["DEF","RUCK"],"average":63.9,"games":20,"price":679000},
+{"name":"Jake Lever","team":"Melbourne","position":["DEF"],"average":63.7,"games":22,"price":677000},
+{"name":"Kyle Langford","team":"Essendon","position":["DEF","FWD"],"average":63.6,"games":19,"price":676000},
+{"name":"Nick Vlastuin","team":"Richmond","position":["DEF"],"average":62.9,"games":22,"price":668000},
+{"name":"Daniel Turner","team":"Melbourne","position":["DEF"],"average":62.8,"games":19,"price":667000},
+{"name":"Jack Silvagni","team":"St Kilda","position":["DEF"],"average":62.0,"games":23,"price":659000},
+{"name":"Noah Balta","team":"Richmond","position":["DEF"],"average":61.8,"games":17,"price":657000},
+{"name":"Sam Wicks","team":"Sydney","position":["DEF"],"average":61.7,"games":18,"price":656000},
+{"name":"Jacob Weitering","team":"Carlton","position":["DEF"],"average":61.6,"games":12,"price":655000},
+{"name":"Heath Chapman","team":"Fremantle","position":["DEF"],"average":61.5,"games":22,"price":653000},
+{"name":"Harrison Petty","team":"Melbourne","position":["DEF","FWD"],"average":61.4,"games":19,"price":652000},
+{"name":"Lachlan Bramble","team":"Western Bulldogs","position":["DEF"],"average":60.9,"games":23,"price":647000},
