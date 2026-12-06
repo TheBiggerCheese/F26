@@ -326,7 +326,14 @@ h1{font-size:clamp(22px,4vw,32px);line-height:1.1;margin:2px 0 0;letter-spacing:
     try{
       const response=await fetch("./players.json");
       if(!response.ok)throw new Error("Could not load players.json. Make sure it is in the same GitHub folder as index.html.");
-      players=await response.json();
+      players = await response.json();
+
+// Enforce the $230,000 minimum price for every player.
+// Higher prices, including preseason draft prices, remain unchanged.
+players = players.map(player => ({
+    ...player,
+    price: Math.max(230000, Number(player.price) || 0)
+}));
       if(!Array.isArray(players)||!players.length)throw new Error("players.json is empty or has an invalid format.");
       loadSaved();
       $("status").textContent=`Loaded ${players.length} players with 2027 prices. Select any position to begin.`;
