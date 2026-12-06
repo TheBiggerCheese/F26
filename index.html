@@ -1,14 +1,353 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AFL Fantasy 2027 Team Builder</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><small>2027 AFL FANTASY</small><h1>TEAM BUILDER</h1></div><div class="cap"><span>REMAINING</span><strong id="remaining">$18,400,000</strong></div></header>
-<div class="notice">FULL 2027 PLAYER POOL (785 PLAYERS) · 10+ game prices calculated at 10,625 magic number · &lt;10 / 0 game discounts flagged TBC</div>
-<main><section class="summary">
-<div><span>Squad cost</span><b id="spent">$0</b></div><div><span>Players selected</span><b id="count">0 / 30</b></div><div><span>Projected average</span><b id="projected">—</b></div>
-</section><section class="toolbar"><input id="search" placeholder="Search players or clubs"><select id="position"><option value="ALL">All positions</option><option>DEF</option><option>MID</option><option>RUCK</option><option>FWD</option></select>
-<select id="sort"><option value="priceDesc">Price high–low</option><option value="priceAsc">Price low–high</option><option value="avgDesc">Average high–low</option><option value="avgAsc">Average low–high</option><option value="name">Name A–Z</option></select>
-<label class="check"><input type="checkbox" id="affordable"> Affordable only</label></section>
-<section class="layout"><div><h2>Your squad <span id="warning"></span></h2><div id="slots"></div><div class="actions"><button id="clear">Clear team</button><button id="export">Export team</button></div></div>
-<div><h2>Available players</h2><div id="pool" class="pool"></div></div></section></main>
-<dialog id="picker"><div class="dialoghead"><h3 id="picktitle">Choose player</h3><button id="close">✕</button></div><input id="picksearch" placeholder="Search available players"><div id="picklist" class="pool"></div></dialog>
-<script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>AFL Fantasy 2027 Team Builder</title>
+<style>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--gold:#e9bd5b;--text:#f3f6fb;--muted:#9eafc5;--green:#45c58a;--red:#ff7777}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3552 0,#07111f 54%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px;transform:rotate(-4deg)}
+.eyebrow{font-size:11px;letter-spacing:.19em;color:var(--gold);font-weight:800}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.1;margin:2px 0 0;letter-spacing:-.03em}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#14243a;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:700}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#18202a}
+.btn.danger{color:#ffaaaa}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}
+.stat{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-width:0}
+.stat-label{color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:800}
+.stat-value{font-size:clamp(18px,3vw,25px);font-weight:850;margin-top:3px;font-variant-numeric:tabular-nums}
+.stat-value.gold{color:var(--gold)}
+.stat-value.over{color:var(--red)}
+.progress{height:6px;background:#263a55;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress>span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.section{margin:20px 0 24px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.section-head h2{font-size:18px;margin:0;letter-spacing:.01em}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.section-count{font-size:12px;color:var(--muted);font-weight:800}
+.position-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.position-panel{background:rgba(16,29,48,.88);border:1px solid var(--line);border-radius:15px;padding:13px}
+.position-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.position-title strong{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.position-title span{font-size:11px;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.slot-card{width:100%;min-height:65px;text-align:left;background:#0b1727;border:1px dashed #405571;border-radius:10px;color:var(--text);padding:9px 10px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.slot-card:hover{border-color:var(--gold);background:#12233a}
+.slot-card.filled{border-style:solid;border-color:#45627f;background:#172a42;padding-right:32px}
+.slot-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.slot-name{font-size:13px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.slot-meta{font-size:11px;color:var(--muted)}
+.slot-price{color:var(--gold);font-size:11px;font-weight:800}
+.clear-slot{position:absolute;right:7px;top:7px;border:0;border-radius:7px;width:22px;height:22px;background:#293d55;color:#fff;font-size:15px;line-height:1}
+.empty-plus{color:var(--gold);font-size:18px;font-weight:500;position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.bottom-zone{margin-top:28px;padding:17px;background:linear-gradient(145deg,#14243a,#0c192a);border:1px solid #40516a;border-radius:18px}
+.bottom-zone>.section-head{margin-bottom:13px}
+.bottom-zone .section-head h2{color:var(--gold)}
+.bench-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bench-panel{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:10px}
+.bench-panel .position-title{margin-bottom:8px}
+.bench-panel .position-title strong{font-size:11px}
+.bench-panel .slots{grid-template-columns:1fr}
+.utility-panel{margin-top:13px;background:#0b1727;border:1px solid #8d7138;border-radius:12px;padding:12px}
+.utility-panel .position-title strong{color:var(--gold)}
+.utility-panel .slots{grid-template-columns:1fr}
+.utility-panel .slot-card{min-height:58px}
+.footer-note{color:var(--muted);font-size:11px;text-align:center;margin-top:22px}
+.status{margin:12px 0;padding:11px 13px;border-radius:10px;background:#182b42;border:1px solid var(--line);color:var(--muted);font-size:13px}
+.status.error{color:#ffd0d0;border-color:#824c4c;background:#321c25}
+.modal-backdrop{position:fixed;inset:0;background:rgba(1,7,15,.78);z-index:10;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(760px,100%);max-height:min(86vh,850px);background:#0d1a2b;border:1px solid #415674;border-radius:18px 18px 12px 12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px #0009}
+.modal-head{padding:15px 16px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h2{font-size:18px;margin:0}
+.close{border:1px solid var(--line);background:#17283e;color:#fff;border-radius:8px;width:34px;height:34px;font-size:20px}
+.filters{padding:12px 15px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}
+.control{width:100%;min-width:0;background:#14243a;color:var(--text);border:1px solid #344b68;border-radius:9px;padding:10px}
+.checkline{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.checkline input{accent-color:var(--gold);width:16px;height:16px}
+.results-head{padding:8px 15px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.player-list{overflow:auto;padding:0 12px 14px}
+.player-option{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:11px 10px;margin:5px 0;background:#14243a;border:1px solid transparent;border-radius:10px;color:var(--text)}
+.player-option:hover:not(:disabled){border-color:var(--gold);background:#1a304b}
+.player-option:disabled{opacity:.42;cursor:not-allowed}
+.player-main{min-width:0}
+.player-name{font-weight:800;font-size:14px;overflow-wrap:anywhere}
+.player-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.pills{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.pill{font-size:9px;font-weight:900;letter-spacing:.05em;padding:2px 5px;border-radius:5px;background:#263d58;color:#d9e7f7}
+.player-numbers{text-align:right;white-space:nowrap}
+.player-price{color:var(--gold);font-weight:900;font-size:14px}
+.player-avg{color:var(--muted);font-size:11px}
+.unavailable{font-size:10px;color:#ffaaaa}
+.empty-state{text-align:center;color:var(--muted);padding:28px 12px}
+@media(max-width:700px){
+ .app{padding:15px 12px 40px}
+ header{align-items:flex-start}
+ .header-actions{justify-content:flex-end}
+ .btn{padding:9px 10px;font-size:12px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0 20px}
+ .stat{padding:11px}
+ .position-grid{grid-template-columns:1fr}
+ .bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters{grid-template-columns:1fr 1fr}
+ .filters .search{grid-column:1/-1}
+ .modal-backdrop{padding:0}
+ .modal{max-height:92vh;border-radius:18px 18px 0 0}
+}
+@media(max-width:380px){
+ .bench-grid{grid-template-columns:1fr}
+ .slots{grid-template-columns:1fr}
+ .brand-mark{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="brand-mark">AF</div>
+    <div><div class="eyebrow">2027 SEASON</div><h1>FANTASY TEAM BUILDER</h1></div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" id="copyBtn">Copy squad</button>
+    <button class="btn danger" id="resetBtn">Reset</button>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="stat-label">Salary cap</div><div class="stat-value">$18,400,000</div></div>
+  <div class="stat"><div class="stat-label">Squad cost</div><div class="stat-value gold" id="costValue">$0</div></div>
+  <div class="stat"><div class="stat-label">Cap remaining</div><div class="stat-value" id="remainingValue">$18,400,000</div><div class="progress"><span id="budgetBar"></span></div></div>
+  <div class="stat"><div class="stat-label">Players selected</div><div class="stat-value" id="countValue">0 / 30</div></div>
+</div>
+
+<div id="status" class="status">Loading the 2027 player and pricing list…</div>
+<div id="teamArea"></div>
+<div class="footer-note">Player prices and eligibility are loaded from players.json. Your squad is saved in this browser automatically.</div>
+</div>
+
+<div class="modal-backdrop" id="pickerBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal-head">
+      <div><div class="eyebrow">SELECT A PLAYER</div><h2 id="pickerTitle">Choose player</h2></div>
+      <button class="close" id="closePicker" aria-label="Close">×</button>
+    </div>
+    <div class="filters">
+      <input class="control search" id="searchInput" type="search" placeholder="Search player or club…">
+      <select class="control" id="positionFilter">
+        <option value="ALL">All positions</option><option value="DEF">Defenders</option><option value="MID">Midfielders</option><option value="RUCK">Rucks</option><option value="FWD">Forwards</option>
+      </select>
+      <select class="control" id="sortSelect">
+        <option value="avg-desc">Average: high to low</option><option value="avg-asc">Average: low to high</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name-asc">Name: A to Z</option>
+      </select>
+      <label class="checkline"><input id="affordableOnly" type="checkbox"> Show only players affordable within the remaining cap</label>
+    </div>
+    <div class="results-head"><span id="resultCount">0 players</span><span id="budgetHint"></span></div>
+    <div class="player-list" id="playerList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAP = 18400000;
+  const TARGET = 30;
+  const positionNames = {DEF:"Defenders", MID:"Midfielders", RUCK:"Rucks", FWD:"Forwards"};
+  const onField = [
+    {key:"def", label:"Defenders", pos:"DEF", count:6},
+    {key:"mid", label:"Midfielders", pos:"MID", count:8},
+    {key:"ruck", label:"Rucks", pos:"RUCK", count:2},
+    {key:"fwd", label:"Forwards", pos:"FWD", count:6}
+  ];
+  const bench = [
+    {key:"bdef", label:"Bench Defenders", pos:"DEF", count:2},
+    {key:"bmid", label:"Bench Midfielders", pos:"MID", count:2},
+    {key:"bruck", label:"Bench Ruck", pos:"RUCK", count:1},
+    {key:"bfwd", label:"Bench Forwards", pos:"FWD", count:2}
+  ];
+  const slots = [...onField.flatMap(g=>Array.from({length:g.count},(_,i)=>({id:`${g.key}-${i+1}`,label:`${g.pos} ${i+1}`,pos:g.pos,group:g.key}))),
+                 ...bench.flatMap(g=>Array.from({length:g.count},(_,i)=>({id:`${g.key}-${i+1}`,label:`${g.pos} Bench ${i+1}`,pos:g.pos,group:g.key}))),
+                 {id:"utility-1",label:"Utility",pos:"ALL",group:"utility"}];
+  let players = [];
+  let selected = {};
+  let activeSlot = null;
+  let pickerFilter = "ALL";
+
+  const $ = id => document.getElementById(id);
+  const money = n => "$" + Math.round(n||0).toLocaleString("en-AU");
+  const slotById = id => slots.find(s=>s.id===id);
+  const assignedIds = (excludingSlot=null) => new Set(Object.entries(selected).filter(([k,v])=>v && k!==excludingSlot).map(([,v])=>v));
+  const assignedCost = (excludingSlot=null) => Object.entries(selected).reduce((sum,[k,id])=>{
+    if(!id || k===excludingSlot) return sum;
+    const p=players.find(x=>x.id===id); return sum+(p?.price||0);
+  },0);
+  const countSelected = () => Object.values(selected).filter(Boolean).length;
+  const capLeft = (excludingSlot=null) => CAP-assignedCost(excludingSlot);
+  const getPlayer = id => players.find(p=>p.id===id);
+
+  function save(){ try{localStorage.setItem("aflFantasy2027Squad",JSON.stringify(selected));}catch(e){} }
+  function loadSaved(){
+    try{
+      const saved=JSON.parse(localStorage.getItem("aflFantasy2027Squad")||"{}");
+      if(saved && typeof saved==="object") selected=saved;
+    }catch(e){selected={};}
+    const valid={};
+    for(const s of slots){const p=getPlayer(selected[s.id]);if(p)valid[s.id]=p.id;}
+    selected=valid;
+  }
+  function updateStats(){
+    const cost=assignedCost(), left=CAP-cost, count=countSelected();
+    $("costValue").textContent=money(cost);
+    $("remainingValue").textContent=money(left);
+    $("remainingValue").classList.toggle("over",left<0);
+    $("countValue").textContent=`${count} / ${TARGET}`;
+    $("budgetBar").style.width=`${Math.max(0,Math.min(100,cost/CAP*100))}%`;
+    $("budgetBar").style.background=left<0?"var(--red)":"var(--green)";
+  }
+  function slotCard(s){
+    const p=getPlayer(selected[s.id]);
+    if(!p) return `<div class="slot-card" role="button" tabindex="0" data-slot="${s.id}">
+      <span class="slot-label">${s.label}</span><span class="slot-name">Select player</span><span class="empty-plus">+</span></div>`;
+    const avg=p.average==null?"—":Number(p.average).toFixed(1);
+    return `<div class="slot-card filled" role="button" tabindex="0" data-slot="${s.id}">
+      <button class="clear-slot" data-clear="${s.id}" aria-label="Remove ${htmlEscape(p.name)}">×</button>
+      <span class="slot-label">${s.label}</span><span class="slot-name">${htmlEscape(p.name)}</span>
+      <span class="slot-meta">${htmlEscape(p.team)} · Avg ${avg}</span><span class="slot-price">${money(p.price)}</span></div>`;
+  }
+  function htmlEscape(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function section(g, isBench=false){
+    const groupSlots=slots.filter(s=>s.group===g.key);
+    return `<div class="${isBench?"bench-panel":"position-panel"}">
+      <div class="position-title"><strong>${g.label}</strong><span>${groupSlots.filter(s=>selected[s.id]).length}/${g.count}</span></div>
+      <div class="slots">${groupSlots.map(slotCard).join("")}</div>
+    </div>`;
+  }
+  function renderTeam(){
+    $("teamArea").innerHTML=`
+      <section class="section">
+        <div class="section-head"><div><h2>Starting 22</h2><p>Fill your on-field positions in any order</p></div><span class="section-count">22 spots</span></div>
+        <div class="position-grid">${onField.map(g=>section(g)).join("")}</div>
+      </section>
+      <section class="bottom-zone">
+        <div class="section-head"><div><h2>Bench</h2><p>Bench positions are separated by role — 2 defenders, 2 midfielders, 1 ruck and 2 forwards</p></div><span class="section-count">7 spots</span></div>
+        <div class="bench-grid">${bench.map(g=>section(g,true)).join("")}</div>
+        <div class="utility-panel">
+          <div class="position-title"><strong>Utility · Any Position</strong><span>${selected["utility-1"]?1:0}/1</span></div>
+          <div class="slots">${slotCard(slots.find(s=>s.id==="utility-1"))}</div>
+        </div>
+      </section>`;
+    $("teamArea").querySelectorAll("[data-slot]").forEach(el=>{
+      const open=()=>openPicker(el.dataset.slot);
+      el.addEventListener("click",e=>{if(e.target.closest("[data-clear]"))return;open();});
+      el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    });
+    $("teamArea").querySelectorAll("[data-clear]").forEach(btn=>btn.addEventListener("click",e=>{
+      e.stopPropagation();delete selected[btn.dataset.clear];save();render();
+    }));
+    updateStats();
+  }
+  function render(){renderTeam();}
+
+  function openPicker(slotId){
+    activeSlot=slotById(slotId);
+    if(!activeSlot)return;
+    $("pickerTitle").textContent=activeSlot.pos==="ALL"?"Choose Utility player":`Choose ${positionNames[activeSlot.pos]} player`;
+    pickerFilter=activeSlot.pos==="ALL"?"ALL":activeSlot.pos;
+    $("positionFilter").value=pickerFilter;
+    $("searchInput").value="";
+    $("affordableOnly").checked=false;
+    $("sortSelect").value="avg-desc";
+    $("pickerBackdrop").classList.add("open");
+    renderPlayerList();
+    setTimeout(()=>$("searchInput").focus(),40);
+  }
+  function closePicker(){ $("pickerBackdrop").classList.remove("open"); activeSlot=null; }
+  function renderPlayerList(){
+    if(!activeSlot)return;
+    const excluded=assignedIds(activeSlot.id);
+    const budget=capLeft(activeSlot.id);
+    const search=$("searchInput").value.trim().toLowerCase();
+    const pos=$("positionFilter").value;
+    const affordableOnly=$("affordableOnly").checked;
+    const sort=$("sortSelect").value;
+    let list=players.filter(p=>{
+      if(excluded.has(p.id))return false;
+      if(pos!=="ALL"&&!p.positions.includes(pos))return false;
+      if(activeSlot.pos!=="ALL"&&!p.positions.includes(activeSlot.pos))return false;
+      if(search&&!(`${p.name} ${p.team}`.toLowerCase().includes(search)))return false;
+      if(affordableOnly&&p.price>budget)return false;
+      return true;
+    });
+    list.sort((a,b)=>{
+      if(sort==="price-asc")return a.price-b.price||a.name.localeCompare(b.name);
+      if(sort==="price-desc")return b.price-a.price||a.name.localeCompare(b.name);
+      if(sort==="avg-asc")return (a.average??-1)-(b.average??-1)||a.name.localeCompare(b.name);
+      if(sort==="name-asc")return a.name.localeCompare(b.name);
+      return (b.average??-1)-(a.average??-1)||a.name.localeCompare(b.name);
+    });
+    $("resultCount").textContent=`${list.length} available players`;
+    $("budgetHint").textContent=`Available for this slot: ${money(budget)}`;
+    $("playerList").innerHTML=list.length?list.map(p=>{
+      const canAfford=p.price<=budget;
+      const pills=p.positions.map(x=>`<span class="pill">${x}</span>`).join("");
+      const avg=p.average==null?"No average":`Avg ${Number(p.average).toFixed(1)} · ${p.games} games`;
+      return `<button class="player-option" data-player="${p.id}" ${canAfford?"":"disabled"}>
+        <span class="player-main"><span class="player-name">${htmlEscape(p.name)}</span><span class="pills">${pills}</span><div class="player-sub">${htmlEscape(p.team)} · ${avg}</div></span>
+        <span class="player-numbers"><span class="player-price">${money(p.price)}</span>${canAfford?"":`<br><span class="unavailable">Over budget</span>`}</span>
+      </button>`;
+    }).join(""):`<div class="empty-state">No players match those filters.</div>`;
+    $("playerList").querySelectorAll("[data-player]").forEach(btn=>btn.addEventListener("click",()=>{
+      const p=getPlayer(btn.dataset.player);
+      if(!p||p.price>capLeft(activeSlot.id))return;
+      selected[activeSlot.id]=p.id;save();closePicker();render();
+    }));
+  }
+  function copySquad(){
+    const lines=["2027 AFL Fantasy Squad",`Salary cap: ${money(CAP)}`,`Squad cost: ${money(assignedCost())}`,`Remaining: ${money(CAP-assignedCost())}`,""];
+    for(const g of onField){lines.push(g.label.toUpperCase());for(const s of slots.filter(x=>x.group===g.key)){const p=getPlayer(selected[s.id]);lines.push(`${s.label}: ${p?`${p.name} (${p.team}) - ${money(p.price)}`:"—"}`);}lines.push("");}
+    lines.push("BENCH");
+    for(const g of bench){lines.push(g.label);for(const s of slots.filter(x=>x.group===g.key)){const p=getPlayer(selected[s.id]);lines.push(`${s.label}: ${p?`${p.name} (${p.team}) - ${money(p.price)}`:"—"}`);}}
+    const u=getPlayer(selected["utility-1"]);lines.push("",`UTILITY: ${u?`${u.name} (${u.team}) - ${money(u.price)}`:"—"}`);
+    const text=lines.join("\n");
+    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>flash("Squad copied to clipboard."),()=>fallbackCopy(text));}else fallbackCopy(text);
+  }
+  function fallbackCopy(text){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();flash("Squad copied to clipboard.");}
+  function flash(message){const s=$("status");s.textContent=message;s.classList.remove("error");}
+  async function init(){
+    try{
+      const response=await fetch("./players.json");
+      if(!response.ok)throw new Error("Could not load players.json. Make sure it is in the same GitHub folder as index.html.");
+      players=await response.json();
+      if(!Array.isArray(players)||!players.length)throw new Error("players.json is empty or has an invalid format.");
+      loadSaved();
+      $("status").textContent=`Loaded ${players.length} players with 2027 prices. Select any position to begin.`;
+      render();
+    }catch(err){
+      $("status").textContent=err.message;
+      $("status").classList.add("error");
+    }
+  }
+  $("closePicker").addEventListener("click",closePicker);
+  $("pickerBackdrop").addEventListener("click",e=>{if(e.target===$("pickerBackdrop"))closePicker();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closePicker();});
+  ["searchInput","positionFilter","sortSelect","affordableOnly"].forEach(id=>{
+    $(id).addEventListener(id==="searchInput"?"input":"change",renderPlayerList);
+  });
+  $("copyBtn").addEventListener("click",copySquad);
+  $("resetBtn").addEventListener("click",()=>{
+    if(confirm("Clear all 30 squad positions?")){selected={};save();render();flash("Squad cleared.");}
+  });
+  init();
+})();
+</script>
+</body>
+</html>

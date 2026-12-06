@@ -1,21 +1,34 @@
 # AFL Fantasy 2027 Team Builder
 
-A lightweight, static web app for building and exporting a 30-player 2027 AFL Fantasy squad, ready for GitHub Pages.
+## Files
+- `index.html` — the responsive team picker app.
+- `players.json` — 785 player/team entries, with positions, averages, games, 2027 prices and pricing basis.
 
-## Included Files
-- `index.html`, `style.css`, `app.js`: Responsive team builder UI and squad logic
-- `players.json`: Full 785-player 2027 AFL Fantasy dataset (all 18 clubs + dual-position eligibility)
+## Install on GitHub Pages
+1. Create or open your GitHub repository.
+2. Upload `index.html` and `players.json` into the repository's top-level folder (the same folder).
+3. Commit the changes.
+4. In the repository, open **Settings → Pages**.
+5. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+6. Open the GitHub Pages URL shown on that page.
 
-## Squad & Pricing Rules
-- **Salary cap:** $18,400,000
-- **Magic number:** 10,625
-- **Roster structure (30 players):** 8 DEF, 10 MID, 3 RUCK, 8 FWD, 1 UTILITY
-- **10+ games in 2026:** Priced at `round((avg2026 × 10,625) / 1,000) × 1,000`.
-- **1–9 games in 2026:** 3% discount per game under 10 applied to the higher of 2025 or 2026 average (flagged `TBC` in `players.json` where 2025 average isn't yet merged, except confirmed official reveals like Connor Rozee at $841,000).
-- **0 games in 2026:** 30% discount on 2025 average (e.g., Tom Green & Nic Martin at $725,000), 35% discount if 2 full years out, or draft/rookie pricing ($350,000 Pick #1 down by $4,000 per pick to the $230,000 basement price).
+## Team structure
+- On-field: 6 DEF, 8 MID, 2 RUCK, 6 FWD.
+- Bench at the bottom: 2 DEF, 2 MID, 1 RUCK, 2 FWD.
+- Utility at the very bottom: 1 player of any position.
+- Total: 30 players.
+- Salary cap: $18,400,000.
 
-## Deploy to GitHub Pages
-1. Create a new repository on GitHub (or open your existing one).
-2. Upload `index.html`, `style.css`, `app.js`, `players.json`, and `README.md` to the root of the repository.
-3. Go to **Settings → Pages**, select **Deploy from a branch** (`main` / `root`), and click **Save**.
-4. Open your live `github.io` URL (note: `fetch('players.json')` requires HTTP/HTTPS via GitHub Pages or a local server rather than double-clicking `index.html`).
+## Features
+- Draft/pick in any order.
+- Player search by name or club.
+- Position filters; dual-position players are eligible in either listed position.
+- Sort by average or price.
+- Optional filter to show only players affordable within the remaining cap.
+- Over-budget players are disabled.
+- Live squad cost, remaining cap and player count.
+- Squad saved automatically in the same browser.
+- Copy squad to clipboard.
+- Responsive mobile layout.
+
+The app reads player prices and player eligibility from `players.json`. Keep both files in the same folder.
